@@ -13,10 +13,11 @@ resp=$(call_tool "$sid" '{"jsonrpc":"2.0","method":"tools/call","params":{"name"
 code=$(echo "$resp" | cut -d'|' -f1)
 assert_eq "list_experts succeeds" "200" "$code"
 
-# 2. get_expert with missing file returns error
+# 2. get_expert with missing file returns error message (MCP Streamable HTTP returns 200 with JSON-RPC error)
 resp=$(call_tool "$sid" '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"get_expert","arguments":{"name":"nonexistent.md"}},"id":1}')
-code=$(echo "$resp" | cut -d'|' -f1)
-assert_eq "get_expert missing file returns 400" "400" "$code"
+json=$(echo "$resp" | cut -d'|' -f2-)
+err=$(echo "$json" | parse_error)
+assert_contains "get_expert missing file returns error" "not found" "$err"
 
 # 3. Known tool returns shape
 resp=$(call_tool "$sid" '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"get_sql_rules","arguments":{}},"id":1}')
