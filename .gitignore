@@ -3,8 +3,10 @@ node_modules/
 .env
 .env.local
 
-# Knowledge base content — user-specific data
-/resources/
+# Knowledge base content — user-specific data (except experts which are tracked)
+/resources/*
+!/resources/experts/
+!/resources/experts/**
 
 # OS
 .DS_Store

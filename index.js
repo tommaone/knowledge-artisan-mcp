@@ -105,8 +105,27 @@ class TurtleAtlasMcpServer {
       }
 
       // expertFiles map: keyword → filename in resources/experts/
-      // Populate this with your domain's keywords once you add expert files.
-      const expertFiles = {};
+      const expertFiles = {
+        'chaos knights': 'chaos-knights.md',
+        'chaos knights detachment': 'chaos-knights.md',
+        'chaos knights disposition': 'chaos-knights.md',
+        'ck': 'chaos-knights.md',
+        'ck tier list': 'chaos-knights.md',
+        'infernal lance': 'chaos-knights.md',
+        'houndpack lance': 'chaos-knights.md',
+        'iconoclast fiefdom': 'chaos-knights.md',
+        'traitoris lance': 'chaos-knights.md',
+        'helhunt lance': 'chaos-knights.md',
+        'lords of dread': 'chaos-knights.md',
+        'bastions of tyranny': 'chaos-knights.md',
+        'hunting warpack': 'chaos-knights.md',
+        'purge the foe': 'chaos-knights.md',
+        'take and hold': 'chaos-knights.md',
+        'war dog': 'chaos-knights.md',
+        'tyrant': 'chaos-knights.md',
+        'knight': 'chaos-knights.md',
+        'knights': 'chaos-knights.md',
+      };
 
       const expertsDir = join(this.baseDir, 'resources', 'experts');
       const includedExperts = new Set();
