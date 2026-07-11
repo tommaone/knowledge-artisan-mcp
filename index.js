@@ -125,6 +125,44 @@ class TurtleAtlasMcpServer {
         'tyrant': 'chaos-knights.md',
         'knight': 'chaos-knights.md',
         'knights': 'chaos-knights.md',
+
+        'grey knights': 'grey-knights.md',
+        'grey knights detachment': 'grey-knights.md',
+        'grey knights disposition': 'grey-knights.md',
+        'gk': 'grey-knights.md',
+        'warpbane task force': 'grey-knights.md',
+        'argent assault': 'grey-knights.md',
+        'hallowed conclave': 'grey-knights.md',
+        'brotherhood strike': 'grey-knights.md',
+        'banishers': 'grey-knights.md',
+        'sanctic spearhead': 'grey-knights.md',
+        'augurium task force': 'grey-knights.md',
+        'immaterial interdiction': 'grey-knights.md',
+        'fires of purgation': 'grey-knights.md',
+        'paladin': 'grey-knights.md',
+        'purifier': 'grey-knights.md',
+
+        'chaos daemons': 'chaos-daemons.md',
+        'daemons': 'chaos-daemons.md',
+        'chaos daemons detachment': 'chaos-daemons.md',
+        'chaos daemons disposition': 'chaos-daemons.md',
+        'daemonic incursion': 'chaos-daemons.md',
+        'shadow legion': 'chaos-daemons.md',
+        'blood legion': 'chaos-daemons.md',
+        'scintillating legion': 'chaos-daemons.md',
+        'plague legion': 'chaos-daemons.md',
+        'legion of excess': 'chaos-daemons.md',
+        'cavalcade of chaos': 'chaos-daemons.md',
+        'lords of the warp': 'chaos-daemons.md',
+        'warptide': 'chaos-daemons.md',
+        'khorne': 'chaos-daemons.md',
+        'tzeentch': 'chaos-daemons.md',
+        'nurgle': 'chaos-daemons.md',
+        'slaanesh': 'chaos-daemons.md',
+        'belakor': 'chaos-daemons.md',
+        'be\'lakor': 'chaos-daemons.md',
+        'flux tokens': 'chaos-daemons.md',
+        'dark pacts': 'chaos-daemons.md',
       };
 
       const expertsDir = join(this.baseDir, 'resources', 'experts');
@@ -492,6 +530,7 @@ class TurtleAtlasMcpServer {
       if (tableOverviewContent.charCodeAt(0) === 0xFEFF) tableOverviewContent = tableOverviewContent.slice(1);
       const tableOverview = JSON.parse(tableOverviewContent);
 
+      const categoriesSet = new Set();
       const filteredTables = [];
 
       if (tableOverview.files && Array.isArray(tableOverview.files)) {
@@ -500,21 +539,21 @@ class TurtleAtlasMcpServer {
           if (typeof fileCategories === 'string') {
             fileCategories = [fileCategories];
           }
-          if (fileCategories && Array.isArray(fileCategories) && fileCategories.some(cat => cat.toLowerCase() === category.toLowerCase())) {
-            filteredTables.push({
-              filename: file.filename,
-              summary: file.summary || 'No summary available',
-              description: file.description || 'No description available',
-              categories: fileCategories
-            });
-          }
-        }
-      }
+          if (fileCategories && Array.isArray(fileCategories)) {
+            fileCategories.forEach(cat => categoriesSet.add(cat));
+            if (fileCategories.some(cat => cat.toLowerCase() === category.toLowerCase())) {
+              filteredTables.push({
+                filename: file.filename,
+                summary: file.summary || 'No summary available',
+                description: file.description || 'No description available',
+                categories: fileCategories
+              });
+            }
           }
         }
       }
 
-      if (matchingTables.length === 0) {
+      if (filteredTables.length === 0) {
         const sortedCategories = Array.from(categoriesSet).sort((a, b) => a.localeCompare(b));
         const categoryExists = sortedCategories.some(cat => cat.toLowerCase() === category.toLowerCase());
         if (!categoryExists) {
@@ -524,9 +563,9 @@ class TurtleAtlasMcpServer {
         }
       }
 
-      matchingTables.sort((a, b) => a.filename.localeCompare(b.filename));
-      const totalCount = matchingTables.length;
-      const paginatedTables = matchingTables.slice(offset, offset + limit);
+      filteredTables.sort((a, b) => a.filename.localeCompare(b.filename));
+      const totalCount = filteredTables.length;
+      const paginatedTables = filteredTables.slice(offset, offset + limit);
       const hasMore = (offset + limit) < totalCount;
 
       let content = `# ${category} Category - ${totalCount} Tables\n\n`;
@@ -536,7 +575,7 @@ class TurtleAtlasMcpServer {
 
       for (const table of paginatedTables) {
         const tableName = table.filename.replace('.json', '');
-        content += `**${tableName}** - ${table.short_summary}\n`;
+        content += `**${tableName}** - ${table.summary}\n`;
         content += `*Categories: ${table.categories.join(', ')}*\n\n`;
       }
 
