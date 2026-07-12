@@ -27,7 +27,7 @@ bash tests/run.sh
 
 # Run specific tests
 bash tests/run.sh t01 t02
-bash tests/run.sh expert/chaos-knights
+bash tests/run.sh expert/my-domain
 
 # Custom server URL
 SERVER=http://other:3456/mcp bash tests/run.sh
